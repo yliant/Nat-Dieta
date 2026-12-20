@@ -1,4 +1,4 @@
-var CACHE = "nat-dieta-v10";
+var CACHE = "nat-dieta-v11";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(["./", "index.html", "manifest.webmanifest", "icon.svg"]);
@@ -11,6 +11,7 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
+  if (e.request.url.indexOf("kvdb.io") >= 0) return;
   e.respondWith(fetch(e.request).then(function (r) {
     var copia = r.clone();
     caches.open(CACHE).then(function (c) { c.put(e.request, copia); });

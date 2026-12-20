@@ -91,7 +91,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v10</footer>
+<footer>App creada por Yliant Boulanne Varassona · v11</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con fresas","Ensalada de pollo con verduras","Pescado blanco con brócoli"],
@@ -215,7 +215,7 @@ function subirTildes(){
  fetch(SYNC_URL,{method:"PUT",body:cuerpo}).catch(function(){});
 }
 function bajarTildes(){
- fetch(SYNC_URL+"?t="+Date.now()).then(function(r){return r.text()}).then(function(txt){
+ fetch(SYNC_URL+"?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(txt){
   if(!txt||txt===syncUltimo)return;
   var e; try{e=JSON.parse(txt)}catch(x){return}
   syncUltimo=txt;
@@ -228,7 +228,9 @@ function bajarTildes(){
 document.addEventListener("change",function(){setTimeout(subirTildes,50)});
 document.addEventListener("click",function(ev){if(ev.target.id.indexOf("limpiar")===0)setTimeout(subirTildes,50)});
 bajarTildes();
-setInterval(bajarTildes,5000);
+setInterval(bajarTildes,3000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)bajarTildes()});
+window.addEventListener("focus",bajarTildes);
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}
 </script>
 </body>
