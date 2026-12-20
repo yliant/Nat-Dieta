@@ -91,7 +91,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v7</footer>
+<footer>App creada por Yliant Boulanne Varassona · v8</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con fresas","Ensalada de pollo con verduras","Pescado blanco con brócoli"],
@@ -131,7 +131,7 @@ function pintarCompra(){
    var estilo=m[clave]?' style="text-decoration:line-through;color:var(--dim)"':"";
    return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
     '<input type="checkbox" data-item="'+clave+'"'+on+' style="width:24px;height:24px;flex:none" />'+
-    '<span'+estilo+'>'+par[0]+' — '+cant+'</span></label>';
+    '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
   }).join("");
   return '<h2 style="margin-top:22px">'+dia[0]+'</h2>'+items;
  }).join("");
@@ -160,7 +160,7 @@ function pintarSemanal(){
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':"";
   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
    '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
-   '<span'+estilo+'>'+par[0]+' — '+cant+'</span></label>';
+   '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
  }).join("");
  document.querySelectorAll("#lista-semanal input").forEach(function(c){
   c.onchange=function(){
