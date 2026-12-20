@@ -25,8 +25,8 @@
   .card h2{margin:0 0 10px;text-align:center;color:var(--gold);font-size:21px}
   .card p{margin:7px 0;font-size:17px;line-height:1.45}
   .ok{color:#ffffff;font-weight:700}
-  .comida{color:#4da3ff}
-  #alimentos .card p{color:#4da3ff}
+  .comida{color:#f5c542}
+  #alimentos .card p{color:#f5c542}
   .no{color:var(--red);font-weight:700}
   label{display:block;text-align:left;margin:12px 0 5px;color:var(--dim);font-weight:700}
   input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #2c5a3c;background:#0a1a10;color:var(--ink);font-size:17px}
@@ -82,7 +82,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v2</footer>
+<footer>App creada por Yliant Boulanne Varassona · v3</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con fresas","Ensalada de pollo con verduras","Pescado blanco con brócoli"],
@@ -120,7 +120,7 @@ function pintarCompra(){
    var clave=dia[0]+"|"+par[0];
    var on=m[clave]?" checked":"";
    var estilo=m[clave]?' style="text-decoration:line-through;color:var(--dim)"':"";
-   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#4da3ff;margin:10px 0;cursor:pointer">'+
+   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
     '<input type="checkbox" data-item="'+clave+'"'+on+' style="width:24px;height:24px;flex:none" />'+
     '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
   }).join("");
@@ -149,7 +149,7 @@ function pintarSemanal(){
  document.getElementById("lista-semanal").innerHTML=COMPRA_SEMANAL.map(function(par){
   var on=m[par[0]]?" checked":"";
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':"";
-  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#4da3ff;margin:10px 0;cursor:pointer">'+
+  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
    '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
    '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
  }).join("");
