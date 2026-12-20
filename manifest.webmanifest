@@ -1,0 +1,11 @@
+{
+  "name": "Nat Dieta",
+  "short_name": "Nat Dieta",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0e2417",
+  "theme_color": "#0e2417",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
