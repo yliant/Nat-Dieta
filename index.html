@@ -102,19 +102,19 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v14</footer>
+<footer>App creada por Yliant Boulanne Varassona · v15</footer>
 <script>
 var PLAN=[
- ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli"],
- ["Martes","Huevos revueltos y tomate","Pollo a la plancha con ensalada","Crema de verduras y tortilla francesa"],
- ["Miércoles","Avena con leche y fresas","Salmón con verduras salteadas","Ensalada de garbanzos y atún"],
- ["Jueves","Yogur natural con almendras","Pavo con arroz integral y guisantes","Merluza con espárragos"],
- ["Viernes","Tostada integral con aguacate y huevo","Judías blancas con verduras","Pollo al horno con ensalada"],
- ["Sábado","Fruta y yogur natural","Pescado azul con patata cocida y ensalada","Revuelto de setas y gambas"],
- ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco"]
+ ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli,"Manzana asada con canela""],
+ ["Martes","Huevos revueltos y tomate","Pollo a la plancha con ensalada","Crema de verduras y tortilla francesa,"Yogur natural con fresas""],
+ ["Miércoles","Avena con leche y fresas","Salmón con verduras salteadas","Ensalada de garbanzos y atún,"Macedonia de frutas""],
+ ["Jueves","Yogur natural con almendras","Pavo con arroz integral y guisantes","Merluza con espárragos,"Pera al horno con canela""],
+ ["Viernes","Tostada integral con aguacate y huevo","Judías blancas con verduras","Pollo al horno con ensalada,"Queso fresco con nueces""],
+ ["Sábado","Fruta y yogur natural","Pescado azul con patata cocida y ensalada","Revuelto de setas y gambas,"Gelatina sin azúcar""],
+ ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco,"Chocolate negro 85% (una onza)""]
 ];
 document.getElementById("plan").innerHTML=PLAN.map(function(d){
- return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p></div>';
+ return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
