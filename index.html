@@ -102,7 +102,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v15</footer>
+<footer>App creada por Yliant Boulanne Varassona · v16</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli,"Manzana asada con canela""],
@@ -124,13 +124,13 @@ document.querySelectorAll(".tabs button").forEach(function(b){
  };
 });
 var COMPRA_DIAS=[
- ["Lunes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Manzana","1"],["Lentejas","80 g"],["Verduras para ensalada","200 g"],["Pescado blanco","200 g"],["Brócoli","1/2"]]],
- ["Martes",[["Huevos","3"],["Tomate","1"],["Pechuga de pollo","200 g"],["Ensalada variada","150 g"],["Verduras para crema","300 g"]]],
- ["Miércoles",[["Avena","50 g"],["Leche","200 ml"],["Fresas","100 g"],["Salmón","200 g"],["Verduras para saltear","200 g"],["Garbanzos","80 g"],["Atún al natural","1 lata"],["Tomate","1"]]],
- ["Jueves",[["Yogur natural sin azúcar","1 unidad"],["Almendras","30 g"],["Pavo","200 g"],["Arroz integral","80 g"],["Guisantes","100 g"],["Merluza","200 g"],["Espárragos","1 manojo"]]],
- ["Viernes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Huevo","1"],["Judías blancas","80 g"],["Verduras variadas","200 g"],["Pollo","200 g"],["Ensalada variada","150 g"]]],
- ["Sábado",[["Fruta variada","200 g"],["Yogur natural sin azúcar","1 unidad"],["Pescado azul","200 g"],["Patata","1"],["Ensalada variada","150 g"],["Setas","150 g"],["Gambas","150 g"],["Huevos","2"]]],
- ["Domingo",[["Huevos","2"],["Fruta variada","200 g"],["Conejo o pollo para guisar","300 g"],["Verduras para guiso","300 g"],["Verduras para sopa","300 g"],["Queso fresco","80 g"]]]
+ ["Lunes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Manzana","1"],["Lentejas","80 g"],["Verduras para ensalada","200 g"],["Pescado blanco","200 g"],["Brócoli","1/2",["Manzana para asar","1"],["Canela","al gusto"]]]],
+ ["Martes",[["Huevos","3"],["Tomate","1"],["Pechuga de pollo","200 g"],["Ensalada variada","150 g"],["Verduras para crema","300 g",["Yogur natural sin azúcar","1 unidad"],["Fresas","100 g"]]]],
+ ["Miércoles",[["Avena","50 g"],["Leche","200 ml"],["Fresas","100 g"],["Salmón","200 g"],["Verduras para saltear","200 g"],["Garbanzos","80 g"],["Atún al natural","1 lata"],["Tomate","1",["Fruta para macedonia","200 g"]]]],
+ ["Jueves",[["Yogur natural sin azúcar","1 unidad"],["Almendras","30 g"],["Pavo","200 g"],["Arroz integral","80 g"],["Guisantes","100 g"],["Merluza","200 g"],["Espárragos","1 manojo",["Pera","1"],["Canela","al gusto"]]]],
+ ["Viernes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Huevo","1"],["Judías blancas","80 g"],["Verduras variadas","200 g"],["Pollo","200 g"],["Ensalada variada","150 g",["Queso fresco","100 g"],["Nueces","20 g"]]]],
+ ["Sábado",[["Fruta variada","200 g"],["Yogur natural sin azúcar","1 unidad"],["Pescado azul","200 g"],["Patata","1"],["Ensalada variada","150 g"],["Setas","150 g"],["Gambas","150 g"],["Huevos","2",["Gelatina sin azúcar","1 sobre"]]]],
+ ["Domingo",[["Huevos","2"],["Fruta variada","200 g"],["Conejo o pollo para guisar","300 g"],["Verduras para guiso","300 g"],["Verduras para sopa","300 g"],["Queso fresco","80 g",["Chocolate negro 85%","1 tableta"]]]]
 ];
 function marcados(){try{return JSON.parse(localStorage.getItem("nat-dieta-compra")||"{}")}catch(e){return{}}}
 function pintarCompra(){
@@ -158,11 +158,11 @@ document.getElementById("limpiar").onclick=function(){
  localStorage.removeItem("nat-dieta-compra"); pintarCompra();
 };
 pintarCompra();
-var COMPRA_SEMANAL=[["Yogur natural sin azúcar","4 unidades"],["Nueces","100 g"],["Almendras","100 g"],["Manzanas","3"],["Fresas y fruta variada","700 g"],["Huevos","12"],["Tomates","4"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Queso fresco","200 g"],
+var COMPRA_SEMANAL=[["Yogur natural sin azúcar","5 unidades"],["Nueces","100 g"],["Almendras","100 g"],["Manzanas","3"],["Fresas y fruta variada","700 g"],["Huevos","12"],["Tomates","4"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Queso fresco","200 g"],
 ["Lentejas","250 g"],["Garbanzos","250 g"],["Judías blancas","250 g"],["Arroz integral","250 g"],["Patatas","500 g"],["Guisantes","250 g"],
 ["Pechuga de pollo","400 g"],["Pavo","200 g"],["Conejo o pollo para guisar","500 g"],["Salmón","200 g"],["Pescado blanco (merluza)","400 g"],["Pescado azul","200 g"],["Atún en conserva al natural","2 latas"],["Gambas","200 g"],
 ["Brócoli","1"],["Ensalada variada","500 g"],["Verduras variadas","2 kg"],["Espárragos","1 manojo"],["Setas","250 g"],["Cebolla, ajo y zanahoria","500 g"],
-["Aceite de oliva virgen extra","1 botella"],["Especias y hierbas","al gusto"],["Café sin azúcar","250 g"]];
+["Aceite de oliva virgen extra","1 botella"],["Especias y hierbas","al gusto"],["Café sin azúcar","250 g"],["Manzana para asar","1"],["Pera","1"],["Canela","al gusto"],["Fruta para macedonia","200 g"],["Gelatina sin azúcar","1 sobre"],["Chocolate negro 85%","1 tableta"]];
 function marcadosSemanal(){try{return JSON.parse(localStorage.getItem("nat-dieta-semanal")||"{}")}catch(e){return{}}}
 function pintarSemanal(){
  var m=marcadosSemanal();
