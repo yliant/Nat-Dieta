@@ -64,9 +64,6 @@
     <p>Salmón, Atún, Bonito, Caballa, Sardina, Boquerón, Anchoa, Jurel, Arenque, Trucha, Emperador, Melva, Verdel, Palometa.</p>
   </div>
 
-  <div class="card"><h2>🍰 Postres</h2>
-    <p>Fruta fresca, Manzana asada con canela, Pera al horno con canela, Compota de manzana sin azúcar, Yogur natural con canela, Yogur natural con fresas, Queso fresco con nueces, Gelatina sin azúcar, Macedonia de frutas, Chocolate negro 85% (una onza).</p>
-  </div>
   <div class="card"><h2>🚫 A evitar</h2>
     <p>Alcohol, refrescos, zumos y bebidas azucaradas: calorías vacías.</p>
     <p>Dulces, bollería, galletas y chocolate con azúcar.</p>
@@ -102,7 +99,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v17</footer>
+<footer>App creada por Yliant Boulanne Varassona · v18</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -124,13 +121,13 @@ document.querySelectorAll(".tabs button").forEach(function(b){
  };
 });
 var COMPRA_DIAS=[
- ["Lunes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Manzana","1"],["Lentejas","80 g"],["Verduras para ensalada","200 g"],["Pescado blanco","200 g"],["Brócoli","1/2",["Manzana para asar","1"],["Canela","al gusto"]]]],
- ["Martes",[["Huevos","3"],["Tomate","1"],["Pechuga de pollo","200 g"],["Ensalada variada","150 g"],["Verduras para crema","300 g",["Yogur natural sin azúcar","1 unidad"],["Fresas","100 g"]]]],
- ["Miércoles",[["Avena","50 g"],["Leche","200 ml"],["Fresas","100 g"],["Salmón","200 g"],["Verduras para saltear","200 g"],["Garbanzos","80 g"],["Atún al natural","1 lata"],["Tomate","1",["Fruta para macedonia","200 g"]]]],
- ["Jueves",[["Yogur natural sin azúcar","1 unidad"],["Almendras","30 g"],["Pavo","200 g"],["Arroz integral","80 g"],["Guisantes","100 g"],["Merluza","200 g"],["Espárragos","1 manojo",["Pera","1"],["Canela","al gusto"]]]],
- ["Viernes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Huevo","1"],["Judías blancas","80 g"],["Verduras variadas","200 g"],["Pollo","200 g"],["Ensalada variada","150 g",["Queso fresco","100 g"],["Nueces","20 g"]]]],
- ["Sábado",[["Fruta variada","200 g"],["Yogur natural sin azúcar","1 unidad"],["Pescado azul","200 g"],["Patata","1"],["Ensalada variada","150 g"],["Setas","150 g"],["Gambas","150 g"],["Huevos","2",["Gelatina sin azúcar","1 sobre"]]]],
- ["Domingo",[["Huevos","2"],["Fruta variada","200 g"],["Conejo o pollo para guisar","300 g"],["Verduras para guiso","300 g"],["Verduras para sopa","300 g"],["Queso fresco","80 g",["Chocolate negro 85%","1 tableta"]]]]
+ ["Lunes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Manzana","1"],["Lentejas","80 g"],["Verduras para ensalada","200 g"],["Pescado blanco","200 g"],["Brócoli","1/2"],["Manzana para asar","1"],["Canela","al gusto"]]],
+ ["Martes",[["Huevos","3"],["Tomate","1"],["Pechuga de pollo","200 g"],["Ensalada variada","150 g"],["Verduras para crema","300 g"],["Yogur natural sin azúcar","1 unidad"],["Fresas","100 g"]]],
+ ["Miércoles",[["Avena","50 g"],["Leche","200 ml"],["Fresas","100 g"],["Salmón","200 g"],["Verduras para saltear","200 g"],["Garbanzos","80 g"],["Atún al natural","1 lata"],["Tomate","1"],["Fruta para macedonia","200 g"]]],
+ ["Jueves",[["Yogur natural sin azúcar","1 unidad"],["Almendras","30 g"],["Pavo","200 g"],["Arroz integral","80 g"],["Guisantes","100 g"],["Merluza","200 g"],["Espárragos","1 manojo"],["Pera","1"],["Canela","al gusto"]]],
+ ["Viernes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Huevo","1"],["Judías blancas","80 g"],["Verduras variadas","200 g"],["Pollo","200 g"],["Ensalada variada","150 g"],["Queso fresco","100 g"],["Nueces","20 g"]]],
+ ["Sábado",[["Fruta variada","200 g"],["Yogur natural sin azúcar","1 unidad"],["Pescado azul","200 g"],["Patata","1"],["Ensalada variada","150 g"],["Setas","150 g"],["Gambas","150 g"],["Huevos","2"],["Gelatina sin azúcar","1 sobre"]]],
+ ["Domingo",[["Huevos","2"],["Fruta variada","200 g"],["Conejo o pollo para guisar","300 g"],["Verduras para guiso","300 g"],["Verduras para sopa","300 g"],["Queso fresco","80 g"],["Chocolate negro 85%","1 tableta"]]]
 ];
 function marcados(){try{return JSON.parse(localStorage.getItem("nat-dieta-compra")||"{}")}catch(e){return{}}}
 function pintarCompra(){
