@@ -99,7 +99,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v18</footer>
+<footer>App creada por Yliant Boulanne Varassona · v19</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -184,13 +184,14 @@ document.getElementById("limpiar-semanal").onclick=function(){
 pintarSemanal();
 var COINCIDENTES=COMPRA_SEMANAL.map(function(par){return par[0]});
 function marcadosGenerica(){try{return JSON.parse(localStorage.getItem("nat-dieta-generica")||"{}")}catch(e){return{}}}
+var GENERICA_EXTRA=[["Kleenex","4"],["Tissues","4"]];
 function pintarGenerica(){
  var m=marcadosGenerica();
- document.getElementById("lista-generica").innerHTML=COMPRA_SEMANAL.map(function(par){
+ document.getElementById("lista-generica").innerHTML=COMPRA_SEMANAL.concat(GENERICA_EXTRA).map(function(par,idx){
   var on=m[par[0]]?" checked":"";
   var color=COINCIDENTES.indexOf(par[0])>=0?"#ff8c1a":"#f5c542";
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':' style="color:'+color+'"';
-  var cant=par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
+  var cant=idx>=COMPRA_SEMANAL.length?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
    '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
    '<span'+estilo+'>'+par[0]+' — '+cant+'</span></label>';
