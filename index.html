@@ -99,7 +99,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v19</footer>
+<footer>App creada por Yliant Boulanne Varassona · v20</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -189,7 +189,7 @@ function pintarGenerica(){
  var m=marcadosGenerica();
  document.getElementById("lista-generica").innerHTML=COMPRA_SEMANAL.concat(GENERICA_EXTRA).map(function(par,idx){
   var on=m[par[0]]?" checked":"";
-  var color=COINCIDENTES.indexOf(par[0])>=0?"#ff8c1a":"#f5c542";
+  var color=idx>=COMPRA_SEMANAL.length?"#ffffff":(COINCIDENTES.indexOf(par[0])>=0?"#ff8c1a":"#f5c542");
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':' style="color:'+color+'"';
   var cant=idx>=COMPRA_SEMANAL.length?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
