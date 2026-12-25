@@ -82,6 +82,10 @@
     <div id="lista-semanal"></div>
     <button class="big" id="limpiar-semanal">Desmarcar todo</button>
   </div>
+  <div class="card"><h2>🛒 Compra de toda la semana · semana 48</h2>
+    <div id="lista-semanal48"></div>
+    <button class="big" id="limpiar-semanal48">Desmarcar todo</button>
+  </div>
 </section>
 
 <section id="generica">
@@ -90,6 +94,11 @@
     <div id="lista-generica"></div>
     <button class="big" id="limpiar-generica">Desmarcar todo</button>
   </div>
+  <div class="card"><h2 style="text-align:center">🛒 Lista de compra genérica · semana 48</h2>
+    <p style="color:#ffffff;text-align:center">Cantidades sumadas de las dos apps. En <span style="color:#ff8c1a">naranja</span>, los alimentos que coinciden en las dos.</p>
+    <div id="lista-generica48"></div>
+    <button class="big" id="limpiar-generica48">Desmarcar todo</button>
+  </div>
 </section>
 
 <section id="compra">
@@ -97,9 +106,13 @@
     <div id="lista-compra"></div>
     <button class="big" id="limpiar">Desmarcar todo</button>
   </div>
+  <div class="card"><h2>🛒 Según el menú de cada día · semana 48</h2>
+    <div id="lista-compra48"></div>
+    <button class="big" id="limpiar-compra48">Desmarcar todo</button>
+  </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v21</footer>
+<footer>App creada por Yliant Boulanne Varassona · v22</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -209,13 +222,116 @@ document.getElementById("limpiar-generica").onclick=function(){
 };
 pintarGenerica();
 
+var PLAN48=[
+ ["Lunes","Tostada integral con aguacate y tomate","Garbanzos con espinacas","Lubina al horno con calabacín","Pera asada con nueces"],
+ ["Martes","Yogur natural con avena y arándanos","Merluza en salsa verde con guisantes","Ensalada de tomate, cebolla y queso fresco","Manzana"],
+ ["Miércoles","Huevos cocidos y pan integral con tomate","Pollo al curry suave con arroz integral","Crema de calabaza","Yogur natural con canela"],
+ ["Jueves","Avena con leche y manzana rallada","Atún a la plancha con ensalada de pimientos","Tortilla de espinacas con ensalada","Macedonia de frutas"],
+ ["Viernes","Yogur natural con nueces","Lentejas estofadas con verduras","Sardinas al horno con ensalada","Gelatina sin azúcar"],
+ ["Sábado","Huevos revueltos con setas","Pavo guisado con verduras","Sopa de pescado","Fresas con yogur natural"],
+ ["Domingo","Fruta y yogur natural","Salmón a la plancha con espárragos","Ensalada de lentejas con huevo cocido","Chocolate negro 85% (una onza)"]
+];
+document.getElementById("plan").innerHTML+=PLAN48.map(function(d){
+ return '<div class="card"><h2>'+d[0]+' 48</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
+}).join("");
+var COMPRA_DIAS48=[
+ ["Lunes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Tomate","1"],["Garbanzos","80 g"],["Espinacas","150 g"],["Lubina","200 g"],["Calabacín","1"],["Pera","1"],["Nueces","20 g"]]],
+ ["Martes",[["Yogur natural sin azúcar","1 unidad"],["Avena","50 g"],["Arándanos","80 g"],["Merluza","200 g"],["Guisantes","100 g"],["Tomate","1"],["Cebolla","1/2"],["Queso fresco","80 g"],["Manzana","1"]]],
+ ["Miércoles",[["Huevos","2"],["Pan integral","1 rebanada"],["Tomate","1"],["Pechuga de pollo","200 g"],["Curry suave","al gusto"],["Arroz integral","80 g"],["Calabaza","300 g"],["Yogur natural sin azúcar","1 unidad"],["Canela","al gusto"]]],
+ ["Jueves",[["Avena","50 g"],["Leche","200 ml"],["Manzana","1"],["Atún fresco","200 g"],["Pimientos para ensalada","150 g"],["Huevos","2"],["Espinacas","150 g"],["Ensalada variada","100 g"],["Fruta para macedonia","200 g"]]],
+ ["Viernes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Lentejas","80 g"],["Verduras para estofado","250 g"],["Sardinas","200 g"],["Ensalada variada","150 g"],["Gelatina sin azúcar","1 sobre"]]],
+ ["Sábado",[["Huevos","2"],["Setas","150 g"],["Pavo para guisar","300 g"],["Verduras para guiso","300 g"],["Pescado para sopa","200 g"],["Verduras para sopa","200 g"],["Fresas","100 g"],["Yogur natural sin azúcar","1 unidad"]]],
+ ["Domingo",[["Fruta variada","200 g"],["Yogur natural sin azúcar","1 unidad"],["Salmón","200 g"],["Espárragos","1 manojo"],["Lentejas","60 g"],["Huevo","1"],["Chocolate negro 85%","1 tableta"]]]
+];
+function marcados48(){try{return JSON.parse(localStorage.getItem("nat-dieta-compra48")||"{}")}catch(e){return{}}}
+function pintarCompra48(){
+ var m=marcados48();
+ document.getElementById("lista-compra48").innerHTML=COMPRA_DIAS48.map(function(dia){
+  var items=dia[1].map(function(par){
+   var clave=dia[0]+"|"+par[0];
+   var on=m[clave]?" checked":"";
+   var estilo=m[clave]?' style="text-decoration:line-through;color:var(--dim)"':"";
+   return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
+    '<input type="checkbox" data-item="'+clave+'"'+on+' style="width:24px;height:24px;flex:none" />'+
+    '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
+  }).join("");
+  return '<h2 style="margin-top:22px">'+dia[0]+' 48</h2>'+items;
+ }).join("");
+ document.querySelectorAll("#lista-compra48 input").forEach(function(c){
+  c.onchange=function(){
+   var mm=marcados48(); mm[c.dataset.item]=c.checked;
+   localStorage.setItem("nat-dieta-compra48",JSON.stringify(mm));
+   pintarCompra48();
+  };
+ });
+}
+document.getElementById("limpiar-compra48").onclick=function(){
+ localStorage.removeItem("nat-dieta-compra48"); pintarCompra48();
+};
+pintarCompra48();
+var COMPRA_SEMANAL48=[["Yogur natural sin azúcar","5 unidades"],["Huevos","12"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Nueces","100 g"],["Manzanas","3"],["Fresas y fruta variada","700 g"],["Tomates","4"],["Queso fresco","200 g"],
+["Garbanzos","250 g"],["Lentejas","250 g"],["Arroz integral","250 g"],["Guisantes","250 g"],
+["Pechuga de pollo","200 g"],["Pavo para guisar","300 g"],["Lubina","200 g"],["Merluza","200 g"],["Atún fresco","200 g"],["Sardinas","200 g"],["Salmón","200 g"],["Pescado para sopa","200 g"],
+["Espinacas","300 g"],["Calabacín","2"],["Calabaza","300 g"],["Pimientos","300 g"],["Ensalada variada","500 g"],["Verduras variadas","2 kg"],["Espárragos","1 manojo"],["Setas","250 g"],["Cebolla, ajo y zanahoria","500 g"],
+["Arándanos","100 g"],["Pera","1"],["Fruta para macedonia","200 g"],["Gelatina sin azúcar","1 sobre"],["Chocolate negro 85%","1 tableta"],["Curry suave","al gusto"],["Canela","al gusto"],["Aceite de oliva virgen extra","1 botella"]];
+function marcadosSemanal48(){try{return JSON.parse(localStorage.getItem("nat-dieta-semanal48")||"{}")}catch(e){return{}}}
+function pintarSemanal48(){
+ var m=marcadosSemanal48();
+ document.getElementById("lista-semanal48").innerHTML=COMPRA_SEMANAL48.map(function(par){
+  var on=m[par[0]]?" checked":"";
+  var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':"";
+  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:#f5c542;margin:10px 0;cursor:pointer">'+
+   '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
+   '<span'+estilo+'>'+par[0]+' — '+par[1]+'</span></label>';
+ }).join("");
+ document.querySelectorAll("#lista-semanal48 input").forEach(function(c){
+  c.onchange=function(){
+   var mm=marcadosSemanal48(); mm[c.dataset.item]=c.checked;
+   localStorage.setItem("nat-dieta-semanal48",JSON.stringify(mm));
+   pintarSemanal48();
+  };
+ });
+}
+document.getElementById("limpiar-semanal48").onclick=function(){
+ localStorage.removeItem("nat-dieta-semanal48"); pintarSemanal48();
+};
+pintarSemanal48();
+var COINCIDENTES48=COMPRA_SEMANAL48.map(function(par){return par[0]});
+function marcadosGenerica48(){try{return JSON.parse(localStorage.getItem("nat-dieta-generica48")||"{}")}catch(e){return{}}}
+function pintarGenerica48(){
+ var m=marcadosGenerica48();
+ document.getElementById("lista-generica48").innerHTML=COMPRA_SEMANAL48.concat(GENERICA_EXTRA).map(function(par,idx){
+  var on=m[par[0]]?" checked":"";
+  var color=idx>=COMPRA_SEMANAL48.length?"#ffffff":(COINCIDENTES48.indexOf(par[0])>=0?"#ff8c1a":"#f5c542");
+  var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':' style="color:'+color+'"';
+  var cant=idx>=COMPRA_SEMANAL48.length?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
+  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
+   '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
+   '<span'+estilo+'>'+(par[1]?par[0]+' — '+cant:par[0])+'</span></label>';
+ }).join("");
+ document.querySelectorAll("#lista-generica48 input").forEach(function(c){
+  c.onchange=function(){
+   var mm=marcadosGenerica48(); mm[c.dataset.item]=c.checked;
+   localStorage.setItem("nat-dieta-generica48",JSON.stringify(mm));
+   pintarGenerica48();
+  };
+ });
+}
+document.getElementById("limpiar-generica48").onclick=function(){
+ localStorage.removeItem("nat-dieta-generica48"); pintarGenerica48();
+};
+pintarGenerica48();
+
 /* SINCRONIZAR tildes entre las dos apps */
 var SYNC_URL="https://kvdb.io/2T15PvaoyGamMMjChpKg7F/tildes-dieta";
 var syncUltimo="";
 function estadoTildes(){
  return {compra:localStorage.getItem("nat-dieta-compra")||"{}",
           semanal:localStorage.getItem("nat-dieta-semanal")||"{}",
-          generica:localStorage.getItem("nat-dieta-generica")||"{}"};
+          generica:localStorage.getItem("nat-dieta-generica")||"{}",
+          compra48:localStorage.getItem("nat-dieta-compra48")||"{}",
+          semanal48:localStorage.getItem("nat-dieta-semanal48")||"{}",
+          generica48:localStorage.getItem("nat-dieta-generica48")||"{}"};
 }
 function subirTildes(){
  var cuerpo=JSON.stringify(estadoTildes());
@@ -231,7 +347,10 @@ function bajarTildes(){
   if(e.compra)localStorage.setItem("nat-dieta-compra",e.compra);
   if(e.semanal)localStorage.setItem("nat-dieta-semanal",e.semanal);
   if(e.generica)localStorage.setItem("nat-dieta-generica",e.generica);
-  pintarCompra(); pintarSemanal(); pintarGenerica();
+  if(e.compra48)localStorage.setItem("nat-dieta-compra48",e.compra48);
+  if(e.semanal48)localStorage.setItem("nat-dieta-semanal48",e.semanal48);
+  if(e.generica48)localStorage.setItem("nat-dieta-generica48",e.generica48);
+  pintarCompra(); pintarSemanal(); pintarGenerica(); pintarCompra48(); pintarSemanal48(); pintarGenerica48();
  }).catch(function(){});
 }
 document.addEventListener("change",function(){setTimeout(subirTildes,50)});
