@@ -113,7 +113,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v27</footer>
+<footer>App creada por Yliant Boulanne Varassona · v28</footer>
 <script>
 var PLAN=[
  ["Lunes","Yogur natural con nueces y una manzana","Ensalada de lentejas con verduras","Pescado blanco al horno con brócoli","Manzana asada con canela"],
@@ -124,7 +124,7 @@ var PLAN=[
  ["Sábado","Fruta y yogur natural","Pescado azul con patata cocida y ensalada","Revuelto de setas y gambas","Gelatina sin azúcar"],
  ["Domingo","Huevos cocidos y fruta","Conejo o pollo guisado con verduras","Sopa de verduras y queso fresco","Chocolate negro 85% (una onza)"]
 ];
-document.getElementById("plan").innerHTML=PLAN.map(function(d){
+document.getElementById("plan").innerHTML='<div style="background:var(--card);border:1px solid #2c5a3c;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:700;text-align:center;margin:0 0 12px;color:#f5c542">semana 47</div>'+PLAN.map(function(d){
  return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 document.querySelectorAll(".tabs button").forEach(function(b){
@@ -232,7 +232,7 @@ var PLAN48=[
  ["Sábado","Huevos revueltos con setas","Pavo guisado con verduras","Sopa de pescado","Fresas con yogur natural"],
  ["Domingo","Fruta y yogur natural","Salmón a la plancha con espárragos","Ensalada de lentejas con huevo cocido","Chocolate negro 85% (una onza)"]
 ];
-document.getElementById("plan").innerHTML+=PLAN48.map(function(d){
+document.getElementById("plan").innerHTML+='<div style="background:var(--card);border:1px solid #2c5a3c;border-radius:10px;padding:12px 14px;font-size:16px;font-weight:700;text-align:center;margin:0 0 12px;color:#f5c542">semana 48</div>'+PLAN48.map(function(d){
  return '<div class="card"><h2>'+d[0]+'</h2><p><span class="ok">Desayuno:</span> <span class="comida">'+d[1]+'</span></p><p><span class="ok">Comida:</span> <span class="comida">'+d[2]+'</span></p><p><span class="ok">Cena:</span> <span class="comida">'+d[3]+'</span></p><p><span class="ok">Postre:</span> <span class="comida">'+d[4]+'</span></p></div>';
 }).join("");
 var COMPRA_DIAS48=[
