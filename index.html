@@ -43,7 +43,8 @@
   <button data-tab="alimentos">Alimentos</button>
   <button data-tab="compra">Compra diaria</button>
   <button data-tab="semanal">Compra semanal</button>
-  <button data-tab="generica" style="grid-column:1/-1;text-align:center">Lista genérica</button>
+  <button data-tab="generica">Lista genérica</button>
+  <button data-tab="recetas">Recetas alternativas</button>
 </div>
 
 <section id="plan" class="on"></section>
@@ -102,6 +103,19 @@
   </div>
 </section>
 
+<section id="recetas">
+  <div class="card"><h2>🍲 Judías blancas con gambas y bacalao</h2>
+    <p><span class="ok">Ingredientes (3-4 raciones):</span></p>
+    <p class="comida">400 g de judías blancas cocidas (de bote, bien enjuagadas) · 300 g de bacalao desalado en trozos · 200 g de gambas peladas · 1 cebolla · 2 dientes de ajo · 1 pimiento verde · 1 tomate rallado (o 3 cucharadas de tomate natural triturado) · 1 hoja de laurel · pimentón dulce · perejil · aceite de oliva virgen · un poco de caldo de pescado o agua</p>
+    <p><span class="ok">Preparación:</span></p>
+    <p class="comida">1. Sofríe en aceite la cebolla, el pimiento y el ajo picados, unos 8 minutos.</p>
+    <p class="comida">2. Añade el tomate y el laurel; cocina 5 minutos más. Retira del fuego y echa una cucharadita de pimentón.</p>
+    <p class="comida">3. Incorpora las judías con un vaso de caldo y cuece 10 minutos a fuego suave.</p>
+    <p class="comida">4. Añade el bacalao y las gambas y deja 4-5 minutos, hasta que estén hechos.</p>
+    <p class="comida">5. Reposa 5 minutos, espolvorea perejil y sirve.</p>
+  </div>
+</section>
+
 <section id="compra">
   <div class="card"><h2>🛒 Según el menú de cada día · semana 48</h2>
     <div id="lista-compra48"></div>
@@ -113,7 +127,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v31</footer>
+<footer>App creada por Yliant Boulanne Varassona · v32</footer>
 <script>
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
