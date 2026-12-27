@@ -1,4 +1,4 @@
-var CACHE = "nat-dieta-v40";
+var CACHE = "nat-dieta-v41";
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
     return c.addAll(["./", "index.html", "manifest.webmanifest", "icon.svg"]);
