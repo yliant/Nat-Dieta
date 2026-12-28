@@ -300,7 +300,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v45</footer>
+<footer>App creada por Yliant Boulanne Varassona · v46</footer>
 <script>
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
@@ -315,7 +315,7 @@ var PLAN48=[
  ["Lunes","Tostada integral con aguacate y tomate","Garbanzos con espinacas","Kiwi","Lubina al horno con calabacín","Pera asada con nueces"],
  ["Martes","Yogur natural con avena y arándanos","Merluza en salsa verde con guisantes","Naranja","Ensalada de tomate, cebolla y queso fresco","Manzana"],
  ["Miércoles","Huevos cocidos y pan integral con tomate","Pollo al curry suave con arroz integral","Pera","Crema de calabaza","Yogur natural con canela"],
- ["Jueves","Avena con leche y manzana rallada","Atún a la plancha con ensalada de pimientos","Mandarinas","Tortilla de espinacas con ensalada","Macedonia de frutas"],
+ ["Jueves","Avena con leche y manzana rallada","Atún a la plancha con ensalada de pimientos","Mandarinas","Cena fuera",""],
  ["Viernes","Yogur natural con nueces","Lentejas estofadas con verduras","Manzana","Sardinas al horno con ensalada","Gelatina sin azúcar"],
  ["Sábado","Huevos revueltos con setas","Pavo guisado con verduras","Kiwi","Sopa de pescado","Fresas con yogur natural"],
  ["Domingo","Fruta y yogur natural","Salmón a la plancha con espárragos","Naranja","Ensalada de lentejas con huevo cocido","Chocolate negro 85% (una onza)"]
@@ -328,7 +328,7 @@ var COMPRA_DIAS48=[
  ["Lunes",[["Pan integral","1 rebanada"],["Aguacate","1"],["Tomate","1"],["Garbanzos","80 g"],["Espinacas","150 g"],["Lubina","200 g"],["Calabacín","1"],["Pera","1"],["Nueces","20 g"],["Kiwi","1"]]],
  ["Martes",[["Yogur natural sin azúcar","1 unidad"],["Avena","50 g"],["Arándanos","80 g"],["Merluza","200 g"],["Guisantes","100 g"],["Tomate","1"],["Cebolla","1/2"],["Queso fresco","80 g"],["Manzana","1"],["Naranja","1"]]],
  ["Miércoles",[["Huevos","2"],["Pan integral","1 rebanada"],["Tomate","1"],["Pechuga de pollo","200 g"],["Curry suave","al gusto"],["Arroz integral","80 g"],["Calabaza","300 g"],["Yogur natural sin azúcar","1 unidad"],["Canela","al gusto"],["Pera","1"]]],
- ["Jueves",[["Avena","50 g"],["Leche","200 ml"],["Manzana","1"],["Atún fresco","200 g"],["Pimientos para ensalada","150 g"],["Huevos","2"],["Espinacas","150 g"],["Ensalada variada","100 g"],["Fruta para macedonia","200 g"],["Mandarinas","2"]]]
+ ["Jueves",[["Avena","50 g"],["Leche","200 ml"],["Manzana","1"],["Atún fresco","200 g"],["Pimientos para ensalada","150 g"],["Mandarinas","2"]]]
 ];
 var COMPRA_DIAS1=[
  ["Viernes",[["Yogur natural sin azúcar","1 unidad"],["Nueces","30 g"],["Lentejas","80 g"],["Verduras para estofado","250 g"],["Sardinas","200 g"],["Ensalada variada","150 g"],["Gelatina sin azúcar","1 sobre"],["Manzana","1"]]],
@@ -361,11 +361,11 @@ document.getElementById("limpiar-compra48").onclick=function(){
  localStorage.removeItem("nat-dieta-compra48"); pintarCompra48();
 };
 pintarCompra48();
-var COMPRA_SEMANAL48=[["Yogur natural sin azúcar","2 unidades"],["Huevos","6"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Nueces","50 g"],["Manzanas","2"],["Tomates","4"],["Queso fresco","200 g"],
+var COMPRA_SEMANAL48=[["Yogur natural sin azúcar","2 unidades"],["Huevos","4"],["Avena","250 g"],["Leche","1 litro"],["Pan integral","1 barra"],["Aguacate","2"],["Nueces","50 g"],["Manzanas","2"],["Tomates","4"],["Queso fresco","200 g"],
 ["Garbanzos","250 g"],["Arroz integral","250 g"],["Guisantes","250 g"],
 ["Pechuga de pollo","200 g"],["Lubina","200 g"],["Merluza","200 g"],["Atún fresco","200 g"],
-["Espinacas","300 g"],["Calabacín","2"],["Calabaza","300 g"],["Pimientos","300 g"],["Ensalada variada","250 g"],["Cebolla, ajo y zanahoria","500 g"],
-["Arándanos","100 g"],["Pera","2"],["Kiwi","1"],["Naranja","1"],["Mandarinas","2"],["Fruta para macedonia","200 g"],["Curry suave","al gusto"],["Canela","al gusto"],["Aceite de oliva virgen extra","1 botella"]];
+["Espinacas","150 g"],["Calabacín","2"],["Calabaza","300 g"],["Pimientos","300 g"],["Cebolla, ajo y zanahoria","500 g"],
+["Arándanos","100 g"],["Pera","2"],["Kiwi","1"],["Naranja","1"],["Mandarinas","2"],["Curry suave","al gusto"],["Canela","al gusto"],["Aceite de oliva virgen extra","1 botella"]];
 var COMPRA_SEMANAL1=[["Yogur natural sin azúcar","3 unidades"],["Huevos","6"],["Nueces","50 g"],["Manzanas","1"],["Fresas y fruta variada","700 g"],
 ["Lentejas","250 g"],
 ["Pavo para guisar","300 g"],["Sardinas","200 g"],["Salmón","200 g"],["Pescado para sopa","200 g"],
