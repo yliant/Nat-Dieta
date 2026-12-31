@@ -30,6 +30,8 @@
   .no{color:var(--red);font-weight:700}
   label{display:block;text-align:left;margin:12px 0 5px;color:var(--dim);font-weight:700}
   input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #2c5a3c;background:#0a1a10;color:var(--ink);font-size:17px}
+  .gdrag{color:#ff8c1a;font-size:22px;line-height:1;padding:14px 10px;margin:-14px -2px -14px -8px;touch-action:none;cursor:grab;flex:none;user-select:none;-webkit-user-select:none}
+  .gfila-drag{opacity:.92;background:var(--card);box-shadow:0 8px 24px rgba(0,0,0,.55);border-radius:8px;z-index:50}
   .big{background:var(--green);color:#06280f;border:0;border-radius:10px;padding:14px 22px;font-size:18px;font-weight:800;margin-top:14px;width:100%}
   .del{background:none;border:1px solid var(--red);color:var(--red);border-radius:8px;padding:6px 12px;margin-top:8px}
   footer{color:var(--dim);margin-top:26px;font-size:14px}
@@ -512,7 +514,7 @@
   </div>
 </section>
 
-<footer>App creada por Yliant Boulanne Varassona · v62</footer>
+<footer>App creada por Yliant Boulanne Varassona · v63</footer>
 <script>
 document.querySelectorAll(".tabs button").forEach(function(b){
  b.onclick=function(){
@@ -603,16 +605,71 @@ document.getElementById("limpiar-semanal1").onclick=function(){
  localStorage.removeItem("nat-dieta-semanal1"); pintarSemanal1();
 };
 pintarSemanal1();
+function ordenGenerica(clave,items){
+ var o=[]; try{o=JSON.parse(localStorage.getItem(clave)||"[]");}catch(e){}
+ var usados={},res=[];
+ o.forEach(function(n){items.forEach(function(par){if(par[0]===n&&!usados[n]){res.push(par);usados[n]=1;}});});
+ items.forEach(function(par){if(!usados[par[0]]){res.push(par);usados[par[0]]=1;}});
+ return res;
+}
+function activarArrastreGenerica(idLista,clave){
+ var cont=document.getElementById(idLista); if(!cont)return;
+ cont.querySelectorAll(".gdrag").forEach(function(h){
+  h.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();});
+  h.addEventListener("pointerdown",function(ev){
+   ev.preventDefault(); ev.stopPropagation();
+   var fila=h.parentNode; if(!fila||fila.tagName!=="LABEL")return;
+   var rect=fila.getBoundingClientRect();
+   var ph=document.createElement("div");
+   ph.style.height=rect.height+"px";
+   ph.style.margin=getComputedStyle(fila).margin;
+   ph.style.border="1px dashed rgba(255,140,26,.55)";
+   ph.style.borderRadius="8px";
+   cont.insertBefore(ph,fila);
+   fila.classList.add("gfila-drag");
+   fila.style.position="fixed"; fila.style.left=rect.left+"px";
+   fila.style.width=rect.width+"px"; fila.style.top=rect.top+"px"; fila.style.margin="0";
+   var grabY=ev.clientY-rect.top;
+   function move(e){
+    e.preventDefault();
+    var top=e.clientY-grabY;
+    fila.style.top=top+"px";
+    var mid=top+rect.height/2;
+    var otros=Array.prototype.filter.call(cont.querySelectorAll("label"),function(x){return x!==fila;});
+    var placed=false;
+    for(var i=0;i<otros.length;i++){
+     var r=otros[i].getBoundingClientRect();
+     if(mid<r.top+r.height/2){cont.insertBefore(ph,otros[i]);placed=true;break;}
+    }
+    if(!placed) cont.appendChild(ph);
+   }
+   function up(){
+    document.removeEventListener("pointermove",move);
+    document.removeEventListener("pointerup",up);
+    document.removeEventListener("pointercancel",up);
+    cont.insertBefore(fila,ph); ph.remove();
+    fila.classList.remove("gfila-drag");
+    fila.style.position=""; fila.style.left=""; fila.style.width=""; fila.style.top=""; fila.style.margin="";
+    var nombres=Array.prototype.map.call(cont.querySelectorAll("label"),function(l){return l.getAttribute("data-nombre");});
+    try{localStorage.setItem(clave,JSON.stringify(nombres));}catch(e){}
+   }
+   document.addEventListener("pointermove",move,{passive:false});
+   document.addEventListener("pointerup",up);
+   document.addEventListener("pointercancel",up);
+  });
+ });
+}
 var COINCIDENTES1=COMPRA_SEMANAL1.map(function(par){return par[0]});
 function marcadosGenerica1(){try{return JSON.parse(localStorage.getItem("nat-dieta-generica1")||"{}")}catch(e){return{}}}
 function pintarGenerica1(){
  var m=marcadosGenerica1();
- document.getElementById("lista-generica1").innerHTML=COMPRA_SEMANAL1.concat(GENERICA_EXTRA).map(function(par,idx){
+ document.getElementById("lista-generica1").innerHTML=ordenGenerica("nat-dieta-orden-generica1",COMPRA_SEMANAL1.concat(GENERICA_EXTRA)).map(function(par){
   var on=m[par[0]]?" checked":"";
   var color=idx>=COMPRA_SEMANAL1.length?"#ffffff":(COINCIDENTES1.indexOf(par[0])>=0?"#ff8c1a":"#f5c542");
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':' style="color:'+color+'"';
-  var cant=idx>=COMPRA_SEMANAL1.length?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
-  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
+  var cant=esExtra?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
+  return '<label data-nombre="'+par[0]+'" style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
+   '<span class="gdrag">\u2630</span>'+
    '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
    '<span'+estilo+'>'+(par[1]?par[0]+' — '+cant:par[0])+'</span></label>';
  }).join("");
@@ -623,6 +680,7 @@ function pintarGenerica1(){
    pintarGenerica1();
   };
  });
+ activarArrastreGenerica("lista-generica1","nat-dieta-orden-generica1");
 }
 document.getElementById("limpiar-generica1").onclick=function(){
  localStorage.removeItem("nat-dieta-generica1"); pintarGenerica1();
@@ -691,12 +749,13 @@ var COINCIDENTES2=COMPRA_SEMANAL2.map(function(par){return par[0]});
 function marcadosGenerica2(){try{return JSON.parse(localStorage.getItem("nat-dieta-generica2")||"{}")}catch(e){return{}}}
 function pintarGenerica2(){
  var m=marcadosGenerica2();
- document.getElementById("lista-generica2").innerHTML=COMPRA_SEMANAL2.concat(GENERICA_EXTRA).map(function(par,idx){
+ document.getElementById("lista-generica2").innerHTML=ordenGenerica("nat-dieta-orden-generica2",COMPRA_SEMANAL2.concat(GENERICA_EXTRA)).map(function(par){
   var on=m[par[0]]?" checked":"";
   var color=idx>=COMPRA_SEMANAL2.length?"#ffffff":(COINCIDENTES2.indexOf(par[0])>=0?"#ff8c1a":"#f5c542");
   var estilo=m[par[0]]?' style="text-decoration:line-through;color:var(--dim)"':' style="color:'+color+'"';
-  var cant=idx>=COMPRA_SEMANAL2.length?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
-  return '<label style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
+  var cant=esExtra?par[1]:par[1].replace(/\d+(?:[.,]\d+)?/g,function(n){return String(parseFloat(n.replace(',','.'))*2).replace('.',',')});
+  return '<label data-nombre="'+par[0]+'" style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:400;color:'+color+';margin:10px 0;cursor:pointer">'+
+   '<span class="gdrag">\u2630</span>'+
    '<input type="checkbox" data-item="'+par[0]+'"'+on+' style="width:24px;height:24px;flex:none" />'+
    '<span'+estilo+'>'+(par[1]?par[0]+' — '+cant:par[0])+'</span></label>';
  }).join("");
@@ -707,6 +766,7 @@ function pintarGenerica2(){
    pintarGenerica2();
   };
  });
+ activarArrastreGenerica("lista-generica2","nat-dieta-orden-generica2");
 }
 document.getElementById("limpiar-generica2").onclick=function(){
  localStorage.removeItem("nat-dieta-generica2"); pintarGenerica2();
